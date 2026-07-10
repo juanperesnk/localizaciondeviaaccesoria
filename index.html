@@ -5,56 +5,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CardioApp Pro - Algoritmo WPW</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         poppins: ['Poppins', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
                         clinical: {
                             50: '#f0f7ff',
+                            100: '#e0effe',
                             500: '#0a4a7a',
+                            600: '#083d66',
+                            700: '#062f52',
                             teal: '#0d9488',
+                            accent: '#ef4444'
                         }
                     }
                 }
             }
         }
     </script>
-</head>
-<body class="bg-slate-50 min-h-screen flex flex-col">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .step-transition {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 
-    <!-- CABECERA -->
-    <header class="bg-white border-b border-slate-200 p-4 shadow-sm flex items-center justify-between sticky top-0 z-30">
-        <div class="flex items-center space-x-3">
-            <div class="p-2 bg-clinical-500 text-white rounded-xl shadow-md">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2v20M2 12h20M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10 10 10 0 0 1-10-10A10 10 0 0 1 12 2z"/>
-                </svg>
+        /* Línea de progreso de la cabecera */
+        #headerProgress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0d9488, #3b82f6);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 h-16 flex-shrink-0 sticky top-0 z-30 shadow-sm transition-colors relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 bg-clinical-500 text-white rounded-xl shadow-md flex items-center justify-center">
+                    <i class="fa-solid fa-heart-pulse text-xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="font-poppins font-bold text-base sm:text-lg text-clinical-500 dark:text-white leading-tight">CardioApp <span class="text-xs bg-clinical-teal/20 text-clinical-teal px-1.5 py-0.5 rounded ml-1">Pro</span></h1>
+                    <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">Localización de Vía Accesoria</p>
+                </div>
             </div>
-            <div>
-                <h1 class="font-poppins font-bold text-lg text-clinical-500">CardioApp <span class="text-xs bg-clinical-teal/20 text-clinical-teal px-2 py-0.5 rounded">Pro</span></h1>
-                <p class="text-[10px] text-slate-500 font-medium">Localización de Vía Accesoria</p>
+            
+            <div class="flex items-center">
+                <a id="globalWhatsappShareBtn" href="https://wa.me/5491131860600?text=Hola%20Doctor%2C%20vengo%20desde%20su%20aplicaci%C3%B3n%20de%20localizaci%C3%B3n%20de%20v%C3%ADas%20accesorias.%20Quisiera%20hacerle%20una%20consulta." target="_blank" class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[10px] sm:text-xs md:text-sm font-bold transition shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]" title="Consultar al Dr. Sebastian Maldonado por WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-sm sm:text-base md:text-lg"></i>
+                    <span>Consultar al Dr. Sebastian Maldonado</span>
+                </a>
             </div>
         </div>
-        <a href="https://wa.me/5491131860600?text=Hola%20Doctor%2C%20vengo%20desde%20su%20aplicaci%C3%B3n de localización de vías accesorias. Quisiera hacerle una consulta." target="_blank" class="flex items-center space-x-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold transition shadow-md">
-            <i class="fa-brands fa-whatsapp"></i>
-            <span class="hidden sm:inline">Consultar al Dr. Sebastian Maldonado</span>
-        </a>
+        <div id="headerProgress" style="width: 0%"></div>
     </header>
 
     <!-- MAIN CONTAINER -->
-    <main class="flex-grow flex items-center justify-center p-4">
-        <div id="appContainer" class="w-full max-w-2xl">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col">
+        <div id="appContainer" class="w-full max-w-2xl mx-auto flex-grow">
             <!-- WIZARD INJECTED HERE -->
         </div>
     </main>
+
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-3 flex-shrink-0">
+        <div class="max-w-7xl mx-auto px-4 text-center text-[9px] text-slate-400 dark:text-slate-500 space-y-1">
+            <p>Soporte de decisiones clínicas en cardiología y arritmias.</p>
+            <p>&copy; 2026 CardioApp Inc. Para fines informativos y formativos.</p>
+        </div>
+    </footer>
 
     <script>
         const wpwAlgorithmWorkflow = {
@@ -109,75 +150,244 @@
             }
         };
 
+        // --- DEFINICIONES DE VÍAS ACCESORIAS ---
+        const VIAS = {
+            'via_posteroseptal_izq': {
+                titulo: 'Vía Posteroseptal / Posterior Izquierda',
+                ubicacion: 'Posteroseptal',
+                caracteristicas: 'Ubicada en el anillo mitral posteroseptal. La onda delta en V1 es positiva y la polaridad inferior muestra negatividad dominante.'
+            },
+            'via_posterolateral_izq': {
+                titulo: 'Vía Posterolateral Izquierda',
+                ubicacion: 'Posterolateral',
+                caracteristicas: 'Ubicada en el anillo mitral posterolateral. La onda delta en V1 es positiva con predominio positivo inferior.'
+            },
+            'via_anterolateral_izq': {
+                titulo: 'Vía Anterolateral Izquierda',
+                ubicacion: 'Anterolateral',
+                caracteristicas: 'Ubicada en el anillo mitral anterolateral. La onda delta en V1 es positiva con predominio negativo inferior.'
+            },
+            'via_posteroseptal_der': {
+                titulo: 'Vía Posteroseptal Derecha',
+                ubicacion: 'Posteroseptal',
+                caracteristicas: 'Ubicada en la zona posteroseptal derecha. La onda delta en V1 es negativa con predominio negativo inferior.'
+            },
+            'via_medioseptal_der': {
+                titulo: 'Vía Medioseptal Derecha',
+                ubicacion: 'Medioseptal',
+                caracteristicas: 'Ubicada en la zona medioseptal derecha. La onda delta en V1 es negativa con polaridad inferior mixta.'
+            },
+            'via_anteroseptal_der': {
+                titulo: 'Vía Anteroseptal Derecha',
+                ubicacion: 'Anteroseptal',
+                caracteristicas: 'Ubicada en la zona anteroseptal derecha. La onda delta en V1 es negativa con predominio positivo inferior.'
+            },
+            'via_posterolateral_der': {
+                titulo: 'Vía Posterolateral Derecha',
+                ubicacion: 'Posterolateral',
+                caracteristicas: 'Ubicada en la zona posterolateral derecha. La onda delta en V1 es negativa con transición precordial temprana.'
+            },
+            'via_lateral_der': {
+                titulo: 'Vía Lateral Derecha',
+                ubicacion: 'Lateral',
+                caracteristicas: 'Ubicada en la zona lateral derecha. La onda delta en V1 es negativa con transición precordial tardía.'
+            },
+            'via_anterolateral_der': {
+                titulo: 'Vía Anterolateral Derecha',
+                ubicacion: 'Anterolateral',
+                caracteristicas: 'Ubicada en la zona anterolateral derecha. La onda delta en V1 es negativa con polaridad positiva inferior y transición tardía.'
+            }
+        };
+
+        const steps = ['inicio', 'vias_izquierdas', 'vias_septales_derechas', 'evaluacion_rs_v1', 'vias_laterales_derechas', 'resultado'];
+        const headerProgress = document.getElementById('headerProgress');
+
         let currentStep = 'inicio';
         let history = ['inicio'];
 
-        function render() {
-            const container = document.getElementById('appContainer');
-            const data = wpwAlgorithmWorkflow[currentStep];
+        // Historial de decisiones para el resumen
+        let decisions = { v1: '', inferior: '', transicion: '' };
 
-            container.innerHTML = `
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-6 relative overflow-hidden step-transition">
+        function updateProgress() {
+            const currentStepIdx = steps.indexOf(currentStep);
+            const totalStepsCount = steps.length - 1;
+            const percentage = (currentStepIdx / totalStepsCount) * 100;
+            headerProgress.style.width = `${Math.max(2, percentage)}%`;
+        }
+
+        function buildStepCard(data) {
+            updateProgress();
+            const colCount = data.options.length <= 2 ? 'grid-cols-2' : 'grid-cols-1';
+            return `
+                <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 max-w-2xl relative overflow-hidden flex-grow flex flex-col justify-between min-h-[420px] step-transition">
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-clinical-500 to-clinical-teal"></div>
-                    
-                    <div class="space-y-6">
-                        <span class="text-xs font-bold text-clinical-teal uppercase tracking-widest bg-clinical-teal/10 px-3 py-1 rounded-full">${data.badge}</span>
-                        <div>
-                            <h2 class="font-poppins font-bold text-2xl text-slate-800">${data.title}</h2>
-                            <p class="text-slate-500 text-sm mt-1">${data.subtitle}</p>
+
+                    <div class="flex-grow flex flex-col justify-center my-auto py-2 space-y-5">
+                        <div class="text-center sm:text-left">
+                            <span class="text-xs font-bold text-clinical-teal uppercase tracking-widest bg-clinical-teal/10 px-2.5 py-1 rounded-full">${data.badge}</span>
+                            <h2 class="font-poppins font-bold text-xl sm:text-2xl text-slate-800 dark:text-white mt-2">${data.title}</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">${data.subtitle}</p>
                         </div>
-                        <div class="grid gap-3">
-                ${data.options.map(opt => `
+                        <div class="grid ${colCount} gap-4">
+                ${data.options.map((opt) => `
                     <button onclick="handleSelect(${JSON.stringify(opt).replace(/"/g, '&quot;')})" 
-                        class="p-4 border-2 border-slate-200 hover:border-clinical-500 hover:bg-clinical-50 rounded-xl text-left transition duration-200 group flex items-baseline justify-between">
-                        <h3 class="font-bold text-slate-800 group-hover:text-clinical-500">${opt.text}</h3>
-                        ${opt.description ? `<span class="text-xs text-slate-400 font-medium">${opt.description}</span>` : ''}
+                        class="group p-5 bg-slate-50 dark:bg-slate-900/50 dark:hover:bg-clinical-500/10 hover:bg-clinical-50 border-2 border-slate-200 dark:border-slate-800 hover:border-clinical-500 dark:hover:border-clinical-500 rounded-2xl text-left transition duration-300 flex flex-col justify-between min-h-[140px]">
+                        <div>
+                            <h3 class="font-poppins font-bold text-base text-slate-800 dark:text-white group-hover:text-clinical-500 transition-colors">${opt.text}</h3>
+                            ${opt.description ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${opt.description}</p>` : ''}
+                        </div>
                     </button>
                 `).join('')}
             </div>
                     </div>
-                    
-                    ${history.length > 1 ? `
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between">
-                            <button onclick="goBack()" class="text-sm font-medium text-slate-500 hover:text-slate-800 transition">← Atrás</button>
-                        </div>
-                    ` : ''}
+
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-4 mt-3 flex justify-between items-center flex-shrink-0">
+                        ${history.length > 1 ? `
+                            <button onclick="goBack()" class="px-4 py-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition flex items-center gap-1">
+                                <i class="fa-solid fa-chevron-left mr-1"></i> Atrás
+                            </button>
+                        ` : `<span></span>`}
+                        <button onclick="reset()" class="px-4 py-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition flex items-center space-x-1">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reiniciar</span>
+                        </button>
+                    </div>
                 </div>
             `;
         }
 
+        function buildResultCard(titulo, ubicacion, caracteristicas) {
+            updateProgress();
+            return `
+                <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 max-w-2xl relative overflow-hidden flex-grow flex flex-col justify-between min-h-[420px] step-transition">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-clinical-500 to-clinical-teal"></div>
+
+                    <div class="flex-grow flex flex-col justify-center my-auto py-2 space-y-6">
+                        <div class="text-center">
+                            <div class="inline-flex p-3 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-500 rounded-full mb-2 shadow-inner">
+                                <i class="fa-solid fa-circle-check text-2xl sm:text-3xl"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Evaluación Finalizada</span>
+                            <h2 class="font-poppins font-bold text-2xl sm:text-3xl text-slate-800 dark:text-white mt-1 leading-tight tracking-tight">${titulo}</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-3 text-center bg-slate-50 dark:bg-slate-900/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+                            <div>
+                                <span class="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">Morfología V1</span>
+                                <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">${decisions.v1}</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">Cara Inferior</span>
+                                <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">${decisions.inferior}</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">Ubicación</span>
+                                <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">${ubicacion}</span>
+                            </div>
+                        </div>
+
+                        ${caracteristicas ? `
+                        <div class="bg-clinical-50 dark:bg-clinical-500/10 p-4 rounded-xl border border-clinical-100 dark:border-clinical-500/20">
+                            <div class="flex items-start gap-3">
+                                <div class="p-1.5 bg-clinical-100 dark:bg-clinical-500/20 text-clinical-500 rounded-lg flex-shrink-0">
+                                    <i class="fa-solid fa-info-circle text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${caracteristicas}</p>
+                                </div>
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-4 mt-3 flex justify-between items-center flex-shrink-0">
+                        <button onclick="goBack()" class="px-4 py-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition flex items-center gap-1">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Atrás
+                        </button>
+                        <button onclick="reset()" class="px-4 py-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition flex items-center space-x-1">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reiniciar</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function render() {
+            const container = document.getElementById('appContainer');
+            if (currentStep === 'resultado') return;
+            const data = wpwAlgorithmWorkflow[currentStep];
+            container.innerHTML = buildStepCard(data);
+        }
+
         function handleSelect(opt) {
+            // Guardar decisiones
+            if (currentStep === 'inicio') decisions.v1 = opt.text;
+            if (currentStep === 'vias_izquierdas' || currentStep === 'vias_septales_derechas' || currentStep === 'vias_laterales_derechas') {
+                decisions.inferior = opt.text;
+            }
+            if (currentStep === 'evaluacion_rs_v1') decisions.transicion = opt.text;
+
             if (opt.nextState) {
                 currentStep = opt.nextState;
                 history.push(currentStep);
                 render();
             } else {
-                renderResult(opt.result);
+                // Determinar el resultado
+                const resultKey = getResultKey();
+                const via = VIAS[resultKey];
+                if (via) {
+                    history.push('resultado');
+                    currentStep = 'resultado';
+                    document.getElementById('appContainer').innerHTML = buildResultCard(via.titulo, via.ubicacion, via.caracteristicas);
+                }
             }
         }
 
-        function renderResult(result) {
-            document.getElementById('appContainer').innerHTML = `
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-8 relative overflow-hidden text-center">
-                    <div class="absolute top-0 left-0 w-full h-1.5 bg-emerald-500"></div>
-                    
-                    <div class="mb-6">
-                        <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider mb-2">Diagnóstico Sugerido</span>
-                        <div class="text-2xl font-poppins font-bold text-clinical-500 p-4 bg-clinical-50 rounded-xl border border-clinical-100">
-                            ${result}
-                        </div>
-                    </div>
-
-                    <button onclick="reset()" class="w-full py-3 bg-slate-800 text-white rounded-xl font-semibold hover:bg-slate-900 transition flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        <span>Reiniciar Algoritmo</span>
-                    </button>
-                </div>
-            `;
+        function getResultKey() {
+            // Vías izquierdas (onda delta +)
+            if (history.includes('vias_izquierdas')) {
+                if (decisions.inferior === '2 o 3 negativas') return 'via_posteroseptal_izq';
+                if (decisions.inferior === '2 positivas') return 'via_posterolateral_izq';
+                if (decisions.inferior === '3 positivas') return 'via_anterolateral_izq';
+            }
+            // Vías septales derechas (onda delta -)
+            if (history.includes('vias_septales_derechas')) {
+                if (decisions.inferior === '2 o 3 negativas') return 'via_posteroseptal_der';
+                if (decisions.inferior === '2 positivas') return 'via_medioseptal_der';
+                if (decisions.inferior === '3 positivas') return 'via_anteroseptal_der';
+            }
+            // Vías laterales derechas
+            if (history.includes('vias_laterales_derechas')) {
+                if (decisions.inferior === '2 o 3 negativas') return 'via_posterolateral_der';
+                if (decisions.inferior === '2 positivas') return 'via_lateral_der';
+                if (decisions.inferior === '3 positivas') return 'via_anterolateral_der';
+            }
+            return 'via_posteroseptal_izq';
         }
 
-        function goBack() { history.pop(); currentStep = history[history.length - 1]; render(); }
-        function reset() { currentStep = 'inicio'; history = ['inicio']; render(); }
+        function goBack() {
+            if (currentStep === 'resultado') {
+                currentStep = history[history.length - 2] || 'inicio';
+                history.pop();
+                render();
+            } else if (history.length > 1) {
+                history.pop();
+                currentStep = history[history.length - 1];
+                render();
+            }
+        }
+
+        function reset() {
+            currentStep = 'inicio';
+            history = ['inicio'];
+            decisions = { v1: '', inferior: '', transicion: '' };
+            // Reestablecer enlace de WhatsApp
+            const defaultMsg = "Hola Doctor, vengo desde su aplicación de localización de vías accesorias. Quisiera hacerle una consulta.";
+            document.getElementById('globalWhatsappShareBtn').href = `https://wa.me/5491131860600?text=${encodeURIComponent(defaultMsg)}`;
+            updateProgress();
+            render();
+        }
 
         window.onload = render;
     </script>
