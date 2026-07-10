@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioApp Pro - Algoritmo WPW</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        clinical: {
+                            50: '#f0f7ff',
+                            500: '#0a4a7a',
+                            teal: '#0d9488',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- CABECERA -->
+    <header class="bg-white border-b border-slate-200 p-4 shadow-sm flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center space-x-3">
+            <div class="p-2 bg-clinical-500 text-white rounded-xl shadow-md">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20M2 12h20M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10 10 10 0 0 1-10-10A10 10 0 0 1 12 2z"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="font-poppins font-bold text-lg text-clinical-500">CardioApp <span class="text-xs bg-clinical-teal/20 text-clinical-teal px-2 py-0.5 rounded">Pro</span></h1>
+                <p class="text-[10px] text-slate-500 font-medium">Localización de Vía Accesoria</p>
+            </div>
+        </div>
+        <a href="https://wa.me/5491131860600?text=Hola%20Doctor%2C%20vengo%20desde%20su%20aplicaci%C3%B3n de localización de vías accesorias. Quisiera hacerle una consulta." target="_blank" class="flex items-center space-x-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold transition shadow-md">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="hidden sm:inline">Consultar al Dr. Sebastian Maldonado</span>
+        </a>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div id="appContainer" class="w-full max-w-2xl">
+            <!-- WIZARD INJECTED HERE -->
+        </div>
+    </main>
+
+    <script>
+        const wpwAlgorithmWorkflow = {
+            inicio: { 
+                badge: "Paso 1", 
+                title: "¿Cuál es la morfología en V1?", 
+                subtitle: "Observe la polaridad de la onda delta en la derivación V1.",
+                options: [
+                    { text: "Onda delta (+)", nextState: "vias_izquierdas" }, 
+                    { text: "Onda delta (-)", nextState: "vias_septales_derechas" }, 
+                    { text: "rS en V1", description: "sin preexcitación", nextState: "evaluacion_rs_v1" }
+                ] 
+            },
+            vias_izquierdas: { 
+                badge: "Vía Izquierda", 
+                title: "¿Morfología en cara inferior?", 
+                subtitle: "Analice las derivaciones II, III y aVF.",
+                options: [
+                    { text: "2 o 3 negativas", result: "Vía posteroseptal / posterior izquierda" }, 
+                    { text: "2 positivas", result: "Vía posterolateral izquierda" }, 
+                    { text: "3 positivas", result: "Vía anterolateral izquierda" }
+                ] 
+            },
+            vias_septales_derechas: { 
+                badge: "Vía Septal Derecha", 
+                title: "¿Morfología en cara inferior?", 
+                subtitle: "Seleccione el patrón observado.",
+                options: [
+                    { text: "2 o 3 negativas", result: "Vía posteroseptal derecha" }, 
+                    { text: "2 positivas", result: "Vía medioseptal derecha" }, 
+                    { text: "3 positivas", result: "Vía anteroseptal derecha" }
+                ] 
+            },
+            evaluacion_rs_v1: { 
+                badge: "Paso 3", 
+                title: "¿Transición precordial?", 
+                subtitle: "Identifique en qué derivación ocurre la transición del QRS.",
+                options: [
+                    { text: "≤ V3", nextState: "vias_septales_derechas" }, 
+                    { text: "> V3", nextState: "vias_laterales_derechas" }
+                ] 
+            },
+            vias_laterales_derechas: { 
+                badge: "Vía Lateral Derecha", 
+                title: "¿Morfología en cara inferior?", 
+                subtitle: "Determine la polaridad en cara inferior.",
+                options: [
+                    { text: "2 o 3 negativas", result: "Vía posterolateral derecha" }, 
+                    { text: "2 positivas", result: "Vía lateral derecha" }, 
+                    { text: "3 positivas", result: "Vía anterolateral derecha" }
+                ] 
+            }
+        };
+
+        let currentStep = 'inicio';
+        let history = ['inicio'];
+
+        function render() {
+            const container = document.getElementById('appContainer');
+            const data = wpwAlgorithmWorkflow[currentStep];
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-6 relative overflow-hidden step-transition">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-clinical-500 to-clinical-teal"></div>
+                    
+                    <div class="space-y-6">
+                        <span class="text-xs font-bold text-clinical-teal uppercase tracking-widest bg-clinical-teal/10 px-3 py-1 rounded-full">${data.badge}</span>
+                        <div>
+                            <h2 class="font-poppins font-bold text-2xl text-slate-800">${data.title}</h2>
+                            <p class="text-slate-500 text-sm mt-1">${data.subtitle}</p>
+                        </div>
+                        <div class="grid gap-3">
+                ${data.options.map(opt => `
+                    <button onclick="handleSelect(${JSON.stringify(opt).replace(/"/g, '&quot;')})" 
+                        class="p-4 border-2 border-slate-200 hover:border-clinical-500 hover:bg-clinical-50 rounded-xl text-left transition duration-200 group flex items-baseline justify-between">
+                        <h3 class="font-bold text-slate-800 group-hover:text-clinical-500">${opt.text}</h3>
+                        ${opt.description ? `<span class="text-xs text-slate-400 font-medium">${opt.description}</span>` : ''}
+                    </button>
+                `).join('')}
+            </div>
+                    </div>
+                    
+                    ${history.length > 1 ? `
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between">
+                            <button onclick="goBack()" class="text-sm font-medium text-slate-500 hover:text-slate-800 transition">← Atrás</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function handleSelect(opt) {
+            if (opt.nextState) {
+                currentStep = opt.nextState;
+                history.push(currentStep);
+                render();
+            } else {
+                renderResult(opt.result);
+            }
+        }
+
+        function renderResult(result) {
+            document.getElementById('appContainer').innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-8 relative overflow-hidden text-center">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-emerald-500"></div>
+                    
+                    <div class="mb-6">
+                        <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider mb-2">Diagnóstico Sugerido</span>
+                        <div class="text-2xl font-poppins font-bold text-clinical-500 p-4 bg-clinical-50 rounded-xl border border-clinical-100">
+                            ${result}
+                        </div>
+                    </div>
+
+                    <button onclick="reset()" class="w-full py-3 bg-slate-800 text-white rounded-xl font-semibold hover:bg-slate-900 transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reiniciar Algoritmo</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function goBack() { history.pop(); currentStep = history[history.length - 1]; render(); }
+        function reset() { currentStep = 'inicio'; history = ['inicio']; render(); }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
